@@ -51,3 +51,4 @@ Re-run `python rag.py ingest` whenever you add or change files in `data/`.
 - Swap the numpy index for FAISS or Chroma when your data grows.
 - Chunk by headings or sections instead of fixed word counts.
 # Basic_Rag_Project
+# Basic_Rag_Project

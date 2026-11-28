@@ -1,0 +1,15 @@
+Retrieval-Augmented Generation (RAG) is a technique that combines a retriever with a language model.
+Instead of relying only on what the model memorized during training, the system first searches a
+document collection for passages relevant to the question, then gives those passages to the model
+as context. This reduces hallucinations and lets the model answer from private or up-to-date data.
+
+A typical RAG pipeline has five steps. First, documents are loaded and split into chunks of a few
+hundred words, usually with some overlap so that sentences are not cut off from their context.
+Second, each chunk is converted into an embedding vector by an embedding model. Third, the vectors
+are stored in an index or vector database. Fourth, at question time the question is embedded and
+the most similar chunks are retrieved using cosine similarity. Fifth, the retrieved chunks and the
+question are placed in a prompt and the language model writes an answer that cites its sources.
+
+Common improvements include hybrid search that mixes keyword matching (BM25) with embeddings,
+reranking the top results with a cross-encoder, and evaluating retrieval quality with a small set
+of test questions and expected answers.
